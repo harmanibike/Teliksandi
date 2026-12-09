@@ -12,8 +12,8 @@ android {
         applicationId = "com.harmanibike.tatacctv"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.3.0"
     }
 
     buildFeatures {
@@ -37,5 +37,9 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+
+    // VideoLAN LibVLC engine for RTSP streams.
+    implementation("org.videolan.android:libvlc-all:3.7.8")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
