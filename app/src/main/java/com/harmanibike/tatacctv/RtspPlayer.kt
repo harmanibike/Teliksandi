@@ -42,7 +42,7 @@ fun RtspPlayerDialog(camera: CameraEntry, onDismiss: () -> Unit) {
     var playing by remember(camera.id) { mutableStateOf(false) }
 
     val libVlc = remember(camera.id) {
-        LibVLC(context, arrayListOf("--rtsp-tcp", "--network-caching=400", "--clock-jitter=0"))
+        LibVLC(context, arrayListOf("--rtsp-tcp", "--network-caching=1000", "--live-caching=1000", "--clock-jitter=0", "--verbose=2"))
     }
     val player = remember(camera.id) { MediaPlayer(libVlc) }
 
@@ -56,7 +56,7 @@ fun RtspPlayerDialog(camera: CameraEntry, onDismiss: () -> Unit) {
                     playing = true
                 }
                 MediaPlayer.Event.EncounteredError -> {
-                    status = "Gagal memutar. Periksa alamat, akun, path RTSP, dan jaringan."
+                    status = "Koneksi/video gagal. Coba mode kompatibilitas; periksa codec kamera dan RTSP."
                     playing = false
                 }
                 MediaPlayer.Event.Stopped -> {
@@ -91,9 +91,9 @@ fun RtspPlayerDialog(camera: CameraEntry, onDismiss: () -> Unit) {
                 .encodedPath(path)
                 .build()
             val media = Media(libVlc, streamUri)
-            media.setHWDecoderEnabled(true, false)
+            media.setHWDecoderEnabled(false, false)
             media.addOption(":rtsp-tcp")
-            media.addOption(":network-caching=400")
+            media.addOption(":network-caching=1000")
             player.media = media
             media.release()
             player.play()
@@ -115,7 +115,7 @@ fun RtspPlayerDialog(camera: CameraEntry, onDismiss: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(camera.name, color = Color.White, style = MaterialTheme.typography.titleMedium)
-                    Text("${camera.host}:${camera.port}", color = Color.LightGray,
+                    Text("${camera.host}:${camera.port}${camera.streamPath}", color = Color.LightGray,
                         style = MaterialTheme.typography.labelSmall)
                 }
                 Text(status, color = Color(0xFFB8D8F5), style = MaterialTheme.typography.labelSmall)
