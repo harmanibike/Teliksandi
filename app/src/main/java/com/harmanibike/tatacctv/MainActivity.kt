@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -108,6 +109,7 @@ private fun TataCctvApp(store: CameraStore) {
         ) { padding ->
             if (selectedTab == 0) {
                 CameraHome(padding, cameras,
+                    onOpen = { selectedCamera = it },
                     onAdd = { entry -> store.save(entry); cameras.add(entry) },
                     onDelete = { entry -> store.delete(entry.id); cameras.remove(entry) })
             } else SettingsHome(padding)
@@ -119,10 +121,12 @@ private fun TataCctvApp(store: CameraStore) {
 private fun CameraHome(
     padding: PaddingValues,
     cameras: List<CameraEntry>,
+    onOpen: (CameraEntry) -> Unit,
     onAdd: (CameraEntry) -> Unit,
     onDelete: (CameraEntry) -> Unit
 ) {
     var showAdd by remember { androidx.compose.runtime.mutableStateOf(false) }
+    var selectedCamera by remember { androidx.compose.runtime.mutableStateOf<CameraEntry?>(null) }
     Column(Modifier.fillMaxSize().padding(padding).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -171,6 +175,9 @@ private fun CameraHome(
                                 Text("Tersimpan • streaming belum diaktifkan",
                                     style = MaterialTheme.typography.labelSmall, color = Color.Gray)
                             }
+                            IconButton(onClick = { onOpen(camera) }) {
+                                Icon(Icons.Default.PlayArrow, contentDescription = "Buka kamera", tint = Blue)
+                            }
                             IconButton(onClick = { onDelete(camera) }) {
                                 Icon(Icons.Default.Delete, contentDescription = "Hapus kamera",
                                     tint = Color.Gray)
@@ -181,6 +188,8 @@ private fun CameraHome(
             }
         }
     }
+
+    if (selectedCamera != null) RtspPlayerDialog(camera = selectedCamera!!, onDismiss = { selectedCamera = null })
 
     if (showAdd) AddCameraDialog(onDismiss = { showAdd = false }, onSave = {
         onAdd(it)
