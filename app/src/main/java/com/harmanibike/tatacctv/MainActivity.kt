@@ -160,7 +160,8 @@ private fun CameraHome(
             OutlinedButton(onClick = onMonitor) {
                 Icon(Icons.Default.GridView, contentDescription = null)
                 Text("Pantau")
-            }\n            Button(onClick = { showAdd = true }) {
+            }
+            Button(onClick = { showAdd = true }) {
                 Icon(Icons.Default.Add, contentDescription = null)
                 Spacer(Modifier.size(6.dp))
                 Text("Tambah")
