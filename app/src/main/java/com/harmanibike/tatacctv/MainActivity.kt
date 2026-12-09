@@ -172,7 +172,7 @@ private fun CameraHome(
                                 Text(camera.name, fontWeight = FontWeight.SemiBold)
                                 Text("${camera.protocol} • ${camera.host}:${camera.port}",
                                     style = MaterialTheme.typography.bodySmall, color = Color.Gray)
-                                Text("Tersimpan • streaming belum diaktifkan",
+                                Text("Tersimpan • siap dibuka",
                                     style = MaterialTheme.typography.labelSmall, color = Color.Gray)
                             }
                             IconButton(onClick = { onOpen(camera) }) {
