@@ -37,6 +37,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -140,7 +141,8 @@ private fun TataCctvApp(store: CameraStore) {
 private fun CameraHome(
     padding: PaddingValues,
     cameras: List<CameraEntry>,
-    onMonitor: () -> Unit,\n    onOpen: (CameraEntry) -> Unit,
+    onMonitor: () -> Unit,
+    onOpen: (CameraEntry) -> Unit,
     onAdd: (CameraEntry) -> Unit,
     onDelete: (CameraEntry) -> Unit
 ) {
@@ -155,7 +157,10 @@ private fun CameraHome(
                 Text("${cameras.size} kamera tersimpan",
                     style = MaterialTheme.typography.bodySmall, color = Color.Gray)
             }
-            OutlinedButton(onClick = onMonitor) {\n                Icon(Icons.Default.GridView, contentDescription = null)\n                Text("Pantau")\n            }\n            Button(onClick = { showAdd = true }) {
+            OutlinedButton(onClick = onMonitor) {
+                Icon(Icons.Default.GridView, contentDescription = null)
+                Text("Pantau")
+            }\n            Button(onClick = { showAdd = true }) {
                 Icon(Icons.Default.Add, contentDescription = null)
                 Spacer(Modifier.size(6.dp))
                 Text("Tambah")
