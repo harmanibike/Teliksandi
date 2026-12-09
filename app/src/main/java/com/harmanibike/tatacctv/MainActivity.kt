@@ -74,6 +74,8 @@ private val Page = Color(0xFFF4F7FB)
 @Composable
 private fun TataCctvApp(store: CameraStore) {
     var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedCamera by remember { androidx.compose.runtime.mutableStateOf<CameraEntry?>(null) }
+    var showOnvifNotice by remember { androidx.compose.runtime.mutableStateOf(false) }
     val cameras = remember { mutableStateListOf<CameraEntry>() }
     LaunchedEffect(Unit) { cameras.addAll(store.load()) }
 
@@ -109,10 +111,24 @@ private fun TataCctvApp(store: CameraStore) {
         ) { padding ->
             if (selectedTab == 0) {
                 CameraHome(padding, cameras,
-                    onOpen = { selectedCamera = it },
+                    onOpen = { camera ->
+                        if (camera.protocol == "RTSP") selectedCamera = camera
+                        else showOnvifNotice = true
+                    },
                     onAdd = { entry -> store.save(entry); cameras.add(entry) },
                     onDelete = { entry -> store.delete(entry.id); cameras.remove(entry) })
             } else SettingsHome(padding)
+        }
+        if (selectedCamera != null) {
+            RtspPlayerDialog(camera = selectedCamera!!, onDismiss = { selectedCamera = null })
+        }
+        if (showOnvifNotice) {
+            AlertDialog(
+                onDismissRequest = { showOnvifNotice = false },
+                title = { Text("ONVIF belum tersedia") },
+                text = { Text("Pengelolaan dan pencarian perangkat ONVIF akan ditambahkan pada tahap berikutnya. Untuk saat ini, pemutar langsung mendukung kamera dengan alamat RTSP.") },
+                confirmButton = { TextButton(onClick = { showOnvifNotice = false }) { Text("Mengerti") } }
+            )
         }
     }
 }
@@ -188,8 +204,6 @@ private fun CameraHome(
             }
         }
     }
-
-    if (selectedCamera != null) RtspPlayerDialog(camera = selectedCamera!!, onDismiss = { selectedCamera = null })
 
     if (showAdd) AddCameraDialog(onDismiss = { showAdd = false }, onSave = {
         onAdd(it)
@@ -291,7 +305,7 @@ private fun SettingsHome(padding: PaddingValues) {
         Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
             Column(Modifier.padding(16.dp)) {
                 Text("Tentang Tata CCTV", fontWeight = FontWeight.SemiBold)
-                Text("Versi 0.2.0 • Manajemen perangkat awal",
+                Text("Versi 0.3.0 • Pemutar RTSP",
                     color = Color.Gray, style = MaterialTheme.typography.bodySmall)
             }
         }
