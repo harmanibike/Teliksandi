@@ -138,7 +138,12 @@ private fun CameraStreamTile(camera: CameraEntry) {
             Button(onClick = {
                 runCatching {
                     status = "Menghubungkan…"
-                    val authority = "${Uri.encode(camera.username)}:${Uri.encode(camera.password)}@${camera.host}:${camera.port}"
+                    val credentials = if (camera.username.isNotBlank() || camera.password.isNotBlank()) {
+                        val user = Uri.encode(camera.username)
+                        val pass = if (camera.password.isNotBlank()) ":${Uri.encode(camera.password)}" else ""
+                        "$user$pass@"
+                    } else ""
+                    val authority = "$credentials${camera.host}:${camera.port}"
                     val path = if (camera.streamPath.startsWith("/")) camera.streamPath else "/${camera.streamPath}"
                     val uri = Uri.Builder().scheme("rtsp").encodedAuthority(authority)
                         .encodedPath(path).build()
