@@ -76,6 +76,7 @@ private fun TataCctvApp(store: CameraStore) {
     var selectedTab by remember { mutableIntStateOf(0) }
     var selectedCamera by remember { androidx.compose.runtime.mutableStateOf<CameraEntry?>(null) }
     var showOnvifNotice by remember { androidx.compose.runtime.mutableStateOf(false) }
+    var showMonitor by remember { androidx.compose.runtime.mutableStateOf(false) }
     val cameras = remember { mutableStateListOf<CameraEntry>() }
     LaunchedEffect(Unit) { cameras.addAll(store.load()) }
 
@@ -111,6 +112,7 @@ private fun TataCctvApp(store: CameraStore) {
         ) { padding ->
             if (selectedTab == 0) {
                 CameraHome(padding, cameras,
+                    onMonitor = { showMonitor = true },
                     onOpen = { camera ->
                         if (camera.protocol == "RTSP") selectedCamera = camera
                         else showOnvifNotice = true
@@ -119,6 +121,7 @@ private fun TataCctvApp(store: CameraStore) {
                     onDelete = { entry -> store.delete(entry.id); cameras.remove(entry) })
             } else SettingsHome(padding)
         }
+        if (showMonitor) MultiCameraMonitor(cameras = cameras, onDismiss = { showMonitor = false })
         if (selectedCamera != null) {
             RtspPlayerDialog(camera = selectedCamera!!, onDismiss = { selectedCamera = null })
         }
@@ -137,7 +140,7 @@ private fun TataCctvApp(store: CameraStore) {
 private fun CameraHome(
     padding: PaddingValues,
     cameras: List<CameraEntry>,
-    onOpen: (CameraEntry) -> Unit,
+    onMonitor: () -> Unit,\n    onOpen: (CameraEntry) -> Unit,
     onAdd: (CameraEntry) -> Unit,
     onDelete: (CameraEntry) -> Unit
 ) {
@@ -152,7 +155,7 @@ private fun CameraHome(
                 Text("${cameras.size} kamera tersimpan",
                     style = MaterialTheme.typography.bodySmall, color = Color.Gray)
             }
-            Button(onClick = { showAdd = true }) {
+            OutlinedButton(onClick = onMonitor) {\n                Icon(Icons.Default.GridView, contentDescription = null)\n                Text("Pantau")\n            }\n            Button(onClick = { showAdd = true }) {
                 Icon(Icons.Default.Add, contentDescription = null)
                 Spacer(Modifier.size(6.dp))
                 Text("Tambah")
