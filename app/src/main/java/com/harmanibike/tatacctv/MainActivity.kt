@@ -260,9 +260,9 @@ private fun AddCameraDialog(onDismiss: () -> Unit, onSave: (CameraEntry) -> Unit
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f))
                 }
-                OutlinedTextField(username, { username = it }, label = { Text("Username kamera") },
+                OutlinedTextField(username, { username = it }, label = { Text("Username kamera (opsional)") },
                     singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(password, { password = it }, label = { Text("Password kamera") },
+                OutlinedTextField(password, { password = it }, label = { Text("Password kamera (opsional)") },
                     singleLine = true, visualTransformation = PasswordVisualTransformation(),
                     modifier = Modifier.fillMaxWidth())
                 if (protocol == "RTSP") {
@@ -272,7 +272,7 @@ private fun AddCameraDialog(onDismiss: () -> Unit, onSave: (CameraEntry) -> Unit
                 }
                 if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall)
-                Text("Password dienkripsi di perangkat. Jangan masukkan kredensial kamera ke GitHub.",
+                Text("Username dan password boleh dikosongkan jika kamera tidak memakai login. Password yang diisi dienkripsi di perangkat.",
                     color = Color.Gray, style = MaterialTheme.typography.bodySmall)
             }
         },
@@ -283,7 +283,6 @@ private fun AddCameraDialog(onDismiss: () -> Unit, onSave: (CameraEntry) -> Unit
                     name.isBlank() -> "Nama kamera wajib diisi."
                     host.isBlank() -> "Alamat IP atau host wajib diisi."
                     p == null || p !in 1..65535 -> "Port harus antara 1 sampai 65535."
-                    username.isBlank() || password.isBlank() -> "Username dan password kamera wajib diisi."
                     else -> ""
                 }
                 if (error.isBlank()) onSave(CameraEntry(
